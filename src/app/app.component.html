@@ -1,0 +1,110 @@
+<!-- ALERTA -->
+<div class="alerta" *ngIf="mostrarAlerta">
+  {{ mensajeAlerta }}
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-content">
+    <div class="logo">
+      <span class="logo-icon">🌍</span>
+      <div>
+        <h1>Lugares Turísticos</h1>
+        <p>Gestión de destinos increíbles</p>
+      </div>
+    </div>
+    <button class="btn-primary" (click)="abrirFormularioNuevo()">
+      <span>+</span> Nuevo Lugar
+    </button>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- FORMULARIO MODAL -->
+  <div class="form-overlay" *ngIf="mostrarFormulario">
+    <div class="form-card">
+      <div class="form-header">
+        <h2>{{ modoEdicion ? '✏️ Editar Lugar' : '🆕 Agregar Lugar' }}</h2>
+        <button class="btn-close" (click)="cancelar()">✕</button>
+      </div>
+
+      <div class="form-body">
+        <div class="form-group">
+          <label>🏛️ Nombre del Lugar</label>
+          <input type="text" [(ngModel)]="nuevoLugar.nombre"
+                 placeholder="Ej: Machu Picchu" class="input-field" />
+        </div>
+
+        <div class="form-group">
+          <label>🏙️ Ciudad</label>
+          <input type="text" [(ngModel)]="nuevoLugar.ciudad"
+                 placeholder="Ej: Cusco" class="input-field" />
+        </div>
+
+        <div class="form-group">
+          <label>⭐ Calificación (1 - 5)</label>
+          <input type="number" [(ngModel)]="nuevoLugar.calificacion"
+                 min="1" max="5" placeholder="Ej: 5" class="input-field" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-cancel" (click)="cancelar()">Cancelar</button>
+          <button class="btn-save" (click)="guardar()">
+            {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">{{ lugares.length }}</span>
+      <span class="stat-label">Destinos registrados</span>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="table-container">
+    <table class="tabla" *ngIf="lugares.length > 0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>🏛️ Nombre</th>
+          <th>🏙️ Ciudad</th>
+          <th>⭐ Calificación</th>
+          <th>⚙️ Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lugar of lugares; let i = index">
+          <td class="id-cell">{{ i + 1 }}</td>
+          <td class="nombre-cell">{{ lugar.nombre }}</td>
+          <td>{{ lugar.ciudad }}</td>
+          <td class="stars-cell">
+            <span *ngFor="let star of estrellas(lugar.calificacion)"
+                  [class.filled]="star === '★'" class="star">{{ star }}</span>
+          </td>
+          <td class="actions-cell">
+            <button class="btn-edit" (click)="editar(lugar)">✏️ Editar</button>
+            <button class="btn-delete" (click)="eliminar(lugar.id)">🗑️ Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ESTADO VACÍO -->
+    <div class="empty-state" *ngIf="lugares.length === 0">
+      <span class="empty-icon">🗺️</span>
+      <p>No hay lugares registrados.</p>
+      <button class="btn-primary" (click)="abrirFormularioNuevo()">Agregar el primero</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>S04_DatosMemoria · Angular CRUD · 2025</p>
+</footer>
